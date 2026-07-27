@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Password Strength Analyzer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>Password Strength Analyzer</h1>
+
+        <form method="POST">
+            <input type="password" name="password" placeholder="Enter password" required>
+
+            <button type="submit">
+                Analyze
+            </button>
+        </form>
+
+        {% if strength %}
+        <div class="result
+    {% if strength == 'Weak' %}
+        weak
+    {% elif strength == 'Medium' %}
+        medium
+    {% else %}
+        strong
+    {% endif %}
+">
+            <h2>Strength: {{ strength }}</h2>
+
+            {% if suggestions %}
+            <h3>Suggestions:</h3>
+            <ul>
+                {% for item in suggestions %}
+                <li>{{ item }}</li>
+                {% endfor %}
+            </ul>
+            {% endif %}
+        </div>
+        {% endif %}
+    </div>
+
+</body>
+
+</html>
